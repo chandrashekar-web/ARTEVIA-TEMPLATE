@@ -1,0 +1,530 @@
+body::before,
+body::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  left: 0;
+  top: 0;
+  z-index: -1;
+}
+body::before {
+  background: url("../shapes/rrreplicate.svg");
+  background-attachment: fixed;
+  background-size: 100vw 100vh;
+  opacity: 0.12 !important;
+}
+body::after {
+  background: var(--theme-gradient-bg);
+  background-position: center;
+}
+.ltBg {
+  position: relative;
+  background: var(--theme-bg-extra-light-hover);
+  transition: 0.21s cubic-bezier(0.13, 0, 0.39, 0);
+}
+.ltBg:hover {
+  background: var(--theme-bg-extra-light);
+}
+.ltBg::before,
+.ltBg::after {
+  position: absolute;
+  content: "";
+  width: 10%;
+  height: 1px;
+  left: 0;
+  background: linear-gradient(90deg, #fff, var(--theme-color-orange-100-hover), #fff);
+  transition: 0.3s cubic-bezier(0.13, 0, 0.39, 0);
+  opacity: 0.01;
+  filter: blur(0.3px);
+  margin-left: 45%;
+  z-index: 1;
+}
+.ltBg::before{
+    top: 0;
+    /* z-index: -1; */
+}
+.ltBg::after {
+    bottom: 0;
+}
+.ltBg:hover::before,
+.ltBg:hover::after {
+    width: 100%;
+    margin-left: 0%;
+    opacity: 0.12;
+}
+.ltBg:has(input:focus)::before,
+.ltBg:has(select:focus)::before,
+.ltBg:has(textarea:focus)::before{
+  opacity: 0 !important;
+  z-index: -1;
+}
+.ltBg:has(input:focus)::after,
+.ltBg:has(select:focus)::after,
+.ltBg:has(textarea:focus)::after{
+    width: 100%;
+    margin-left: 0%;
+    opacity: 0.9 !important;
+}
+.header, section{
+  max-width: 1920px;
+  margin-inline: auto;
+}
+/* section{
+  border: 1px solid #ccc;
+} */
+body:has(.header.open){
+  overflow-y: hidden;
+}
+.header.open {
+  background: rgba(255, 255, 255, 0.829);
+}
+.header::before,
+.header::after {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  z-index: -1;
+}
+.header::before {
+  background: url("../shapes/rrreplicate.svg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+.header::after {
+  background: var(--theme-gradient-bg);
+  opacity: 0.12;
+}
+.header.open::before {
+  opacity: 0.12;
+}
+.header.open::after {
+  opacity: 1;
+}
+.header.open {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(6px);
+}
+.header.open .headerWrap {
+  height: 100dvh;
+}
+.header #cursorShape {
+  position: absolute;
+  display: block;
+  width: 12px;
+  height: 12px;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  filter: blur(0.9px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 50%;
+  transition: 0.12s linear;
+}
+.navLinksWrap:has(.navGroup li:hover)+#cursorShape {
+  transition: 0.12s linear;
+  opacity: 0;
+}
+.navLinksWrap:has(.navGroup li:hover)+#cursorShape g {
+  fill: #fff;
+}
+.heroContent ul li.ltBg::before {
+  border: none;
+}
+.heroImage::before,
+.heroImage::after {
+  position: absolute;
+  content: "";
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(45deg, var(--theme-color-orange-100), var(--theme-color-orange-100-hover), var(--theme-color-orange-100));
+  z-index: -1;
+}
+.heroImage::before {
+  left: 0;
+  top: 0;
+}
+.heroImage::after {
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, var(--theme-color-orange-100), var(--theme-color-orange-100-hover), var(--theme-color-orange-100));
+}
+
+
+/* GetStarted Dialog */
+     #getStartedDialog{
+      margin-inline: auto;
+      margin-block: auto;
+      }
+      body:has(dialog:open){
+        overflow-y: hidden;
+      }
+     #getStartedDialog:open{
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1.5rem;
+        padding: 0px;
+        border: 1px solid #333 !important;
+        outline: 1px solid transparent;
+        background: var(--theme-gradient-bg);
+        border-radius: 0.3rem;
+      }
+      #getStartedDialog::backdrop{
+        background-image: var(--theme-gradient-bg);
+     }
+     button.dialogCloseBtn{
+      position: absolute !important;
+      right: 0;
+      top: 0;
+      margin-top: 1rem;
+      margin-right: 1rem;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.5rem;
+      color: var(--theme-color-orange-100);
+      border: 1px solid #333;
+      background-color: transparent;
+      border-radius: 50%;
+      font-weight: bold;
+      cursor: pointer;
+      overflow: hidden;
+      z-index: 10;
+     }
+     .dialogTitle,
+     #getStartedDialogDescription{
+      color: var(--theme-color-primary);
+     }
+      .dialogForm{
+        padding: 1.5rem;
+      }
+      .formFieldsGrid{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+      }
+      .dialogDecor{
+        background-color: #ddd;
+        background-image: url("../images/dialog/dialogimg.webp");
+        background-size: cover;
+        background-repeat: no-repeat;
+        border-top-right-radius: 180px;
+      }
+      .formFeildsBlock,
+      .formFeildsBlock .formFeild{
+        display: block;
+      }
+      .formFieldsGrid .formFeild {
+        display: block ;
+      }
+      .formFeild{
+        /* box-shadow: 0px 0px 3px #333; */
+        border-radius: 0.3rem;
+      }
+      .formFeildsBlock .formFeild{
+        /* border: 1px solid red; */
+        margin-top: 1rem;
+      }
+      .formFieldsGrid .formFeild:nth-child(1),
+      .formFieldsGrid .formFeild:nth-child(2){
+        margin-top: 0px;
+      }
+      .formFeild label{
+        display: flex;
+        gap: 0.6rem;
+        padding: 0.3rem 0rem;
+        align-items: center;
+        font-weight: 500;
+        width: max-content;
+        color: var(--theme-color-primary);
+      }
+      .formFieldsGrid .formFeild label svg,
+      .formFeildsBlock .formFeild label svg{
+        fill: var(--theme-color-orange-100);
+      }
+      .formFieldsGrid .formFeild label svg,
+      #dialogFormSubmitBtn svg{
+        display: flex;
+      }
+
+      .formFeild input,
+      .formFeild select,
+      .formFeild textarea{
+        position: relative;
+        width: 100%;
+        padding: 0.6rem 1rem;
+        letter-spacing: 0.6px;
+        font-family: "poppins", sans-serif;
+        font-weight: 600 !important;
+        font-size: 0.81rem;
+        color: var(--theme-color-primary);
+        background: transparent !important;
+        border-radius: 0.3rem;
+        border: 1px solid #333;
+        overflow: hidden;
+      }
+      
+      .formFeild textarea{
+        display: block;
+      }
+      .formFeild input::placeholder,
+      .formFeild select::placeholder,
+      .formFeild textarea::placeholder,
+      .formFeild textarea:invalid,
+      .formFeild select:required:invalid,
+      .formFeild select:not(:required):has(option[value=""]:checked)
+      {
+        color: #999;
+      }
+      .formFeild select option {
+        color: var(--theme-color-primary);
+      }
+      .formFeild input:focus,
+      .formFeild select:focus,
+      .formFeild textarea:focus{
+        background: var(--theme-bg-extra-light) !important;
+        outline: 1px solid transparent;
+        border: 1px solid #444;
+      }
+      #dialogFormSubmitBtn{
+        position: relative;
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        gap: 0.3rem;
+        font-weight: 700;
+        color: var(--theme-color-primary);
+        border-radius: 0.3rem;
+        padding: 0.9rem 0.6rem;
+        font-size: 1.2rem;
+        font-size: clamp(1rem, 1.2vw, 1.2rem);
+        transition: 0.21s linear;
+        overflow: hidden;
+        outline: 1px solid #0000 !important;
+        border: 1px solid var(--theme-color-orange-100);
+        cursor: pointer;
+        background: var(--theme-color-orange-100);
+      }
+      
+      #dialogFormSubmitBtn:focus{
+        text-shadow: 0px 1px var(--theme-color-orange-100);
+        outline: 1px solid var(--theme-color-orange-100) !important;
+      }
+      #dialogFormSubmitBtn:hover{
+        box-shadow: 0px 0px 3px #ddd;
+      }
+      #dialogFormSubmitBtn svg{
+        transition: 0.12s ease-in-out;
+      }
+      #dialogFormSubmitBtn:focus svg{
+        scale: 1.12;
+      }
+      .glassyBtn{
+        position: relative;
+      }
+      .glassyBtn::before,
+      .glassyBtn::after{
+       position: absolute;
+       content: "";
+       left: 0;
+       width: 100%;
+       height: 1px;
+       filter: blur(0.6px);
+       background: var(--theme-color-orange-100);
+       border-radius: 50%;
+       z-index: -100;
+      }
+      .glassyBtn::before{
+       top: 0;
+      }
+      .glassyBtn::after{
+       bottom: 0;
+      }
+      .formFeildsBlock .formFeild button,
+      .formFeildsBlock .formFeild textarea{
+        width: 100%;
+      }
+
+      /* Inquiry Dialog Form Submission Success Toast */
+      /* Success Toast Notification */
+      .success-toast {
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          z-index: 9999;
+      
+          display: flex;
+          align-items: flex-start;
+          gap: 15px;
+      
+          width: min(400px, calc(100% - 40px));
+          padding: 20px;
+      
+          background: #ffffff;
+          border: 1px solid #e8dfd5;
+          border-radius: 12px;
+      
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(20px);
+      
+          transition: opacity 0.35s ease,
+                      transform 0.35s ease,
+                      visibility 0.35s ease;
+      }
+      
+      .success-toast.show {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+      }
+      
+      /* Success Icon */
+      .success-toast-icon {
+          flex-shrink: 0;
+      
+          width: 42px;
+          height: 42px;
+      
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      
+          color: #ffffff;
+          background: #947044;
+          border-radius: 50%;
+      
+          font-size: 17px;
+      }
+      
+      /* Toast Content */
+      .success-toast-content {
+          flex: 1;
+      }
+      
+      .success-toast-content h4 {
+          margin: 0 0 6px;
+          color: #24201d;
+          font-size: 16px;
+          font-weight: 600;
+      }
+      
+      .success-toast-content p {
+          margin: 0;
+          color: #77716b;
+          font-size: 13px;
+          line-height: 1.6;
+      }
+      
+      /* Close Button */
+      .success-toast-close {
+          flex-shrink: 0;
+          padding: 0;
+      
+          color: #8b8177;
+          background: transparent;
+          border: none;
+      
+          font-size: 16px;
+          cursor: pointer;
+      }
+      
+      .success-toast-close:hover {
+          color: #8b5420;
+      }
+      
+      /* Mobile */
+      @media (max-width: 576px) {
+          .success-toast {
+              right: 15px;
+              bottom: 15px;
+              width: calc(100% - 30px);
+          }
+      }
+      
+      @media (prefers-reduced-motion: reduce) {
+          .success-toast {
+              transition: none;
+          }
+      }
+      
+      @media (prefers-color-scheme: dark) {
+      .ltBg::before,
+      .ltBg::after{
+        background: var(--theme-color-orange-100-light);
+      }
+      }
+      
+      /* Animations */
+      html.page-loaded .header {
+        animation: header-enter 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      
+      html.page-loaded .header .site-logo {
+        animation: header-item-enter 500ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      
+      html.page-loaded .header .hamburger {
+        animation: header-item-enter 500ms 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      
+      @keyframes header-enter {
+        from {
+          opacity: 0;
+          transform: translateY(-24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes header-item-enter {
+        from {
+          opacity: 0;
+          transform: translateY(-12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      html.page-loaded .heroCol {
+        animation: hero-enter 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      
+      html.page-loaded .heroCol2 {
+        animation-delay: 120ms;
+      }
+      
+      @keyframes hero-enter {
+        from {
+          opacity: 0;
+          transform: translateY(120px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @media (prefers-reduced-motion: reduce) {
+        html.page-loaded .header,
+        html.page-loaded .header .site-logo,
+        html.page-loaded .header .hamburger,
+        html.page-loaded .heroCol {
+          animation: none;
+        }
+      }
+      
