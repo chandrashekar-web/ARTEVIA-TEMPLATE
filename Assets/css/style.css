@@ -370,6 +370,7 @@ body:has(.header.open){
           border-radius: 12px;
           box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
           opacity: 0;
+          display: none;
           visibility: hidden;
           transform: translateY(20px);
           transition: opacity 0.35s ease,
@@ -377,6 +378,7 @@ body:has(.header.open){
                       visibility 0.35s ease;
       }
       .success-toast.show {
+          display: flex;
           opacity: 1;
           visibility: visible;
           transform: translateY(0);
@@ -425,6 +427,53 @@ body:has(.header.open){
       .success-toast-close:hover {
           color: var(--theme-color-orange-100);
       }
+      section.about{
+        background: var(--theme-bg-extra-light);
+      }
+      .aboutRow{
+        display: block;
+      }
+      .aboutImgWrap{
+        position: relative;
+        border: 1px solid red;
+        height: 300px;
+      }
+      .aboutImgWrap .hexagon{
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 110px;
+        height: 110px;
+        aspect-ratio: 1 / 0.866;
+        clip-path: polygon(
+        25% 6.7%,
+        75% 6.7%,
+        100% 50%,
+        75% 93.3%,
+        25% 93.3%,
+        0% 50%
+        );
+        transition: 0.4s ease-in-out;
+        background: lime;
+        object-fit: cover;
+        transform: translate(0px, calc(var(--y) * 1%));
+        z-index: 1;
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       /* Mobile */
       @media (max-width: 576px) {
           .success-toast {
